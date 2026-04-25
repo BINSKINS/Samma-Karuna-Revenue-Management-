@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samma Karuna Revenue Management Knowledge Base</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --card: #ffffff;
+      --ink: #1f2933;
+      --muted: #5d6b78;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --warning: #92400e;
+      --warning-bg: #fffbeb;
+      --danger: #991b1b;
+      --danger-bg: #fef2f2;
+      --line: #d8dee4;
+      --code: #102a43;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: white;
+      padding: 42px 28px;
+    }
+
+    header h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    header p {
+      max-width: 980px;
+      margin: 0;
+      font-size: 17px;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .toc, section, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .toc {
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .toc h2 { margin-top: 0; }
+
+    .toc ul {
+      columns: 2;
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .toc a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 25px;
+      margin: 0 0 14px;
+      color: #0f3f3a;
+    }
+
+    h3 {
+      margin-top: 24px;
+      font-size: 20px;
+      color: #164e63;
+    }
+
+    h4 {
+      margin-top: 18px;
+      font-size: 17px;
+      color: #334155;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px;
+      background: white;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #ecfeff;
+      color: #134e4a;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td { background: #fafafa; }
+
+    .note, .warning, .danger, .success {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      border: 1px solid;
+    }
+
+    .note {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .warning {
+      background: var(--warning-bg);
+      border-color: #fde68a;
+      color: var(--warning);
+    }
+
+    .danger {
+      background: var(--danger-bg);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .success {
+      background: #ecfdf5;
+      border-color: #bbf7d0;
+      color: #065f46;
+    }
+
+    code, pre {
+      font-family: Consolas, Monaco, 'Courier New', monospace;
+      color: var(--code);
+    }
+
+    pre {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #134e4a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .card {
+      padding: 18px;
+      box-shadow: none;
+    }
+
+    .small { font-size: 13px; color: var(--muted); }
+
+    @media print {
+      body { background: white; }
+      header { color: black; background: white; border-bottom: 2px solid #ddd; }
+      section, .toc, .card { box-shadow: none; break-inside: avoid; }
+      .toc ul { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Samma Karuna Revenue Management Knowledge Base</h1>
+    <p>
+      Internal operating guide for future Operations Managers: how to set up high-season and low-season pricing using PriceLabs, Cloudbeds, Booking.com, and the direct website. This guide captures the full logic, room hierarchy, settings, monitoring system, and AI prompts created from the April 2026 revenue planning work.
+    </p>
+  </header>
+
+  <main class="container">
+    <nav class="toc">
+      <h2>Table of Contents</h2>
+      <ul>
+        <li><a href="#purpose">1. Purpose of this KB</a></li>
+        <li><a href="#tools">2. Systems used</a></li>
+        <li><a href="#data">3. Data needed before pricing</a></li>
+        <li><a href="#insights">4. Key insights from April 2026 analysis</a></li>
+        <li><a href="#inventory">5. Room inventory and category map</a></li>
+        <li><a href="#cost-floor">6. Cost floor method</a></li>
+        <li><a href="#commission">7. Booking.com commission and discounts</a></li>
+        <li><a href="#lows-prices">8. Low-season pricing setup</a></li>
+        <li><a href="#high-prices">9. High-season pricing setup</a></li>
+        <li><a href="#pricelabs-groups">10. PriceLabs group setup</a></li>
+        <li><a href="#rules">11. PriceLabs rule settings</a></li>
+        <li><a href="#promotions">12. Booking.com and website strategy</a></li>
+        <li><a href="#monitoring">13. Weekly monitoring system</a></li>
+        <li><a href="#adjustments">14. Adjustment decision rules</a></li>
+        <li><a href="#ai-prompts">15. AI prompts for future managers</a></li>
+        <li><a href="#handover">16. Handover checklist</a></li>
+      </ul>
+    </nav>
+
+    <section id="purpose">
+      <h2>1. Purpose of this Knowledge Base</h2>
+      <p>
+        This guide helps a new Operations Manager quickly understand how Samma Karuna should manage pricing across low and high seasons. It should prevent future managers from starting from zero every season.
+      </p>
+      <div class="success">
+        <strong>Main principle:</strong> Do not simply lower prices in low season. Use a controlled system: room-category pricing ladder, protected minimum prices, targeted discounts, Booking.com promotion control, direct-booking value, and weekly monitoring.
+      </div>
+      <p>This guide is designed to be used before changing PriceLabs, Booking.com promotions, or Cloudbeds rates.</p>
+    </section>
+
+    <section id="tools">
+      <h2>2. Systems Used</h2>
+      <table>
+        <thead>
+          <tr><th>System</th><th>Purpose</th><th>Manager responsibility</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>PriceLabs</td><td>Dynamic pricing, min/base/max, seasonal rules, last-minute pricing, occupancy adjustments, orphan gaps.</td><td>Control pricing logic by group.</td></tr>
+          <tr><td>Cloudbeds</td><td>PMS and channel manager. Receives rates from PriceLabs and pushes to channels.</td><td>Check room mapping and sync status.</td></tr>
+          <tr><td>Booking.com</td><td>Main OTA channel. Provides visibility, mobile demand, Genius bookings, demand analytics.</td><td>Monitor promotions, commission, guest-facing prices, ranking and conversion.</td></tr>
+          <tr><td>Direct website</td><td>Direct booking channel connected to PriceLabs.</td><td>Use value-adds and packages instead of always discounting below Booking.com.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="data">
+      <h2>3. Data Needed Before Changing Prices</h2>
+      <p>Before building a seasonal pricing plan, collect the following data.</p>
+
+      <h3>Required data</h3>
+      <table>
+        <thead><tr><th>Data</th><th>Where to get it</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Historical occupancy, ADR, revenue</td><td>Cloudbeds / Booking.com analytics</td><td>Shows true demand and seasonal performance.</td></tr>
+          <tr><td>Forward pace</td><td>Booking.com pace report / Cloudbeds reservations</td><td>Shows future risk and which months need support.</td></tr>
+          <tr><td>Booking window</td><td>Booking.com Booker Insights / reservation export</td><td>Shows whether bookings come early or last minute.</td></tr>
+          <tr><td>Average length of stay</td><td>Booking.com Booker Insights / reservation export</td><td>Helps design 3-night, 5-night, and 7-night offers.</td></tr>
+          <tr><td>Room inventory and mapping</td><td>Internal room list + PriceLabs listings</td><td>Prevents wrong room categories being priced together.</td></tr>
+          <tr><td>PriceLabs Manage Listings export</td><td>PriceLabs</td><td>Shows current min/base/max and settings.</td></tr>
+          <tr><td>PriceLabs MultiCalendar export</td><td>PriceLabs</td><td>Shows final daily prices after rules apply.</td></tr>
+          <tr><td>Booking.com promotions</td><td>Booking.com extranet</td><td>Shows whether Genius, Mobile, country rates, etc. are active.</td></tr>
+          <tr><td>Competitor pricing by category</td><td>Booking.com / PriceLabs market data</td><td>Used for positioning, not for cost floor.</td></tr>
+          <tr><td>Operating cost estimate</td><td>Internal finance</td><td>Used to decide protected minimum prices.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warning">
+        <strong>Important:</strong> Do not use competitor prices as your cost floor. Competitor pricing helps market positioning. Cost floor must come from your own costs, commission, and minimum acceptable profit.
+      </div>
+    </section>
+
+    <section id="insights">
+      <h2>4. Key Insights from the April 2026 Analysis</h2>
+      <div class="grid">
+        <div class="card"><h3>Demand exists</h3><p>Srithanu demand increased by about 10% year over year. The issue is not that the market has disappeared.</p></div>
+        <div class="card"><h3>Booking window is short</h3><p>Samma Karuna's booking window was around 10.34 nights, while the market was around 39.56 nights. This means the property receives bookings much later than competitors.</p></div>
+        <div class="card"><h3>ADR was below market</h3><p>Booking.com pace data showed Samma Karuna achieved ADR significantly below market average. Therefore, the solution is not simply lowering all prices.</p></div>
+        <div class="card"><h3>3–7 night stays are important</h3><p>Demand data showed strong interest in 3–7 night stays. Low-season strategy should push longer stays.</p></div>
+      </div>
+
+      <div class="danger">
+        <strong>Core diagnosis:</strong> The problem is not only price. The main issues are short booking window, weak future pace, unclear pricing ladder, promotion stacking, and not enough long-stay/direct-booking value.
+      </div>
+    </section>
+
+    <section id="inventory">
+      <h2>5. Room Inventory and Category Map</h2>
+      <p>Always price by category, not by one account-wide rule.</p>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Rooms</th><th>Role in pricing strategy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dorm</td><td>Bungalow 8 dorm + Yellow Dorm / YH Dorm, 6 beds each</td><td>Entry-level demand and low-season volume.</td></tr>
+          <tr><td>Shared Bungalow Bed</td><td>Bungalows 1–5, website-only shared product</td><td>Semi-private shared option. Be careful because one bed sale blocks full bungalow sale.</td></tr>
+          <tr><td>Type C Old</td><td>Bungalows 11 and 12</td><td>Low-season private-room volume driver.</td></tr>
+          <tr><td>Type C New</td><td>Rooms 20, 21, 22</td><td>Newer value-private rooms, priced above B11/B12.</td></tr>
+          <tr><td>Type B</td><td>Bungalows 1–5 + Room 15 Garden View</td><td>Mid-category garden/standard private rooms.</td></tr>
+          <tr><td>Type A</td><td>Bungalows 6, 7, 9, 10 + R18, R19</td><td>Premium private rooms.</td></tr>
+          <tr><td>Jacuzzi</td><td>R16, R17</td><td>Highest-value rooms. Protect price.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Correct pricing ladder</h3>
+      <p><span class="pill">Dorm</span> &lt; <span class="pill">Shared Bungalow Bed</span> &lt; <span class="pill">Type C Old</span> &lt; <span class="pill">Type C New</span> &lt; <span class="pill">Type B</span> &lt; <span class="pill">Type A</span> &lt; <span class="pill">Jacuzzi</span></p>
+    </section>
+
+    <section id="cost-floor">
+      <h2>6. Cost Floor Method</h2>
+      <p>The cost floor is the minimum price you are willing to accept after considering operating costs, Booking.com commission, and minimum desired profit.</p>
+
+      <h3>Formula</h3>
+      <pre>Minimum Booking.com public price = (Variable cost + minimum desired profit) ÷ (1 - commission rate)</pre>
+
+      <h3>Known cost estimate from April 2026</h3>
+      <table>
+        <thead><tr><th>Cost item</th><th>Low-season estimate</th></tr></thead>
+        <tbody>
+          <tr><td>Electricity</td><td>30,000 THB/month</td></tr>
+          <tr><td>Water</td><td>5,000 THB/month</td></tr>
+          <tr><td>Cleaning</td><td>15,000 THB/month</td></tr>
+          <tr><td>Total estimated monthly operating cost</td><td>50,000 THB/month</td></tr>
+        </tbody>
+      </table>
+
+      <p>Inventory used for calculation: 19 private rooms + 12 dorm beds = 31 sellable units.</p>
+      <pre>50,000 ÷ 30 days ÷ 31 units ≈ 54 THB per unit/night</pre>
+      <p>Because the property has no breakfast included and low variable costs, pricing should be protected mainly through category value, commission impact, and brand positioning.</p>
+    </section>
+
+    <section id="commission">
+      <h2>7. Booking.com Commission and Discount Stacking</h2>
+      <p>Booking.com commission observed from statements: approximately <strong>15%</strong>.</p>
+
+      <h3>Current Booking.com promotions considered</h3>
+      <table>
+        <thead><tr><th>Promotion</th><th>Discount</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Mobile Rate</td><td>10%</td><td>Kept active for visibility and mobile conversion.</td></tr>
+          <tr><td>Genius Level 2 &amp; 3</td><td>15%</td><td>Applies to guests with 5+ completed bookings.</td></tr>
+          <tr><td>Genius Level 3</td><td>20%</td><td>Applies to guests with 15+ completed bookings.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Net retention examples</h3>
+      <table>
+        <thead><tr><th>Scenario</th><th>Net retained from public price</th></tr></thead>
+        <tbody>
+          <tr><td>No promo + 15% commission</td><td>85%</td></tr>
+          <tr><td>Mobile 10% + 15% commission</td><td>76.5%</td></tr>
+          <tr><td>Genius 15% + 15% commission</td><td>72.25%</td></tr>
+          <tr><td>Genius 20% + 15% commission</td><td>68%</td></tr>
+          <tr><td>Mobile 10% + Genius 15% + 15% commission</td><td>63.75%</td></tr>
+          <tr><td>Mobile 10% + Genius 20% + 15% commission</td><td>59.5%</td></tr>
+        </tbody>
+      </table>
+
+      <div class="danger">
+        <strong>Important:</strong> Mobile and Genius do not lower Booking.com commission. They lower the guest price, then Booking.com takes commission from the discounted price. The real issue is net revenue after discounts and commission.
+      </div>
+    </section>
+
+    <section id="lows-prices">
+      <h2>8. Low-Season Pricing Setup</h2>
+      <p>Low season target period: May–August.</p>
+
+      <h3>Low-season Min / Base / Max</h3>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Minimum</th><th>Base</th><th>Maximum</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dorm</td><td>750</td><td>850</td><td>1,200</td><td>Updated to protect net after Genius/Mobile.</td></tr>
+          <tr><td>Shared Bungalow Bed</td><td>1,500</td><td>1,650</td><td>2,000</td><td>Website-only; must not cannibalize full bungalow.</td></tr>
+          <tr><td>Type C Old</td><td>1,900</td><td>2,300</td><td>3,000</td><td>Main private-room low-season volume driver.</td></tr>
+          <tr><td>Type C New</td><td>2,100</td><td>2,500</td><td>3,300</td><td>Newer than B11/B12.</td></tr>
+          <tr><td>Type B</td><td>2,300</td><td>2,800</td><td>3,800</td><td>Mid-category.</td></tr>
+          <tr><td>Type A</td><td>2,700</td><td>3,300</td><td>4,800</td><td>Premium private rooms.</td></tr>
+          <tr><td>Jacuzzi</td><td>3,400</td><td>4,000</td><td>5,800</td><td>Highest-value rooms; protect price.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Expected final price ranges after rules</h3>
+      <table>
+        <thead><tr><th>Category</th><th>Expected low-demand / last-minute</th><th>Expected normal</th><th>Expected strong-demand</th></tr></thead>
+        <tbody>
+          <tr><td>Dorm</td><td>750</td><td>800–900</td><td>950–1,200</td></tr>
+          <tr><td>Shared Bungalow Bed</td><td>1,500–1,600</td><td>1,600–1,750</td><td>1,800–2,000</td></tr>
+          <tr><td>Type C Old</td><td>1,900–2,100</td><td>2,200–2,500</td><td>2,700–3,000</td></tr>
+          <tr><td>Type C New</td><td>2,100–2,300</td><td>2,400–2,700</td><td>2,900–3,300</td></tr>
+          <tr><td>Type B</td><td>2,300–2,500</td><td>2,600–3,000</td><td>3,300–3,800</td></tr>
+          <tr><td>Type A</td><td>2,700–3,000</td><td>3,200–3,700</td><td>4,000–4,800</td></tr>
+          <tr><td>Jacuzzi</td><td>3,400–3,700</td><td>3,900–4,500</td><td>5,000–5,800</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="high-prices">
+      <h2>9. High-Season Pricing Setup</h2>
+      <p>High season should protect ADR more than low season. Do not use the same discounts as low season.</p>
+
+      <h3>Suggested high-season Min / Base / Max starting point</h3>
+      <table>
+        <thead><tr><th>Category</th><th>Minimum</th><th>Base</th><th>Maximum</th><th>Strategy</th></tr></thead>
+        <tbody>
+          <tr><td>Dorm</td><td>850</td><td>1,000</td><td>1,400</td><td>Still affordable but stronger than low season.</td></tr>
+          <tr><td>Shared Bungalow Bed</td><td>1,700</td><td>1,900</td><td>2,400</td><td>Only sell if it does not block profitable full-room demand.</td></tr>
+          <tr><td>Type C Old</td><td>2,200</td><td>2,700</td><td>3,600</td><td>Volume private room but stronger ADR.</td></tr>
+          <tr><td>Type C New</td><td>2,400</td><td>3,000</td><td>4,000</td><td>Newer value-private room.</td></tr>
+          <tr><td>Type B</td><td>2,700</td><td>3,400</td><td>4,600</td><td>Mid-category high-season demand.</td></tr>
+          <tr><td>Type A</td><td>3,300</td><td>4,200</td><td>6,000</td><td>Premium private rooms.</td></tr>
+          <tr><td>Jacuzzi</td><td>4,200</td><td>5,200</td><td>7,500</td><td>Premium product. Strong rate protection.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>High-season rules</h3>
+      <ul>
+        <li>Reduce last-minute discounts by 30–50% compared to low season.</li>
+        <li>Use more 2-night minimum stays on private rooms.</li>
+        <li>Use 3-night minimums only for confirmed high-demand dates or events.</li>
+        <li>Protect Type A and Jacuzzi. Do not use them as gap-fillers.</li>
+        <li>Review competitor prices weekly during peak periods.</li>
+      </ul>
+    </section>
+
+    <section id="pricelabs-groups">
+      <h2>10. PriceLabs Group Setup</h2>
+      <p>Create groups in PriceLabs instead of using account-wide settings for everything.</p>
+      <ol>
+        <li>Go to <strong>Customizations</strong>.</li>
+        <li>Choose <strong>Groups</strong>.</li>
+        <li>Create these groups: Dorm, Shared Bungalow Bed, Type C Old, Type C New, Type B, Type A, Jacuzzi.</li>
+        <li>Add the correct listings/rooms to each group.</li>
+        <li>Set Min/Base/Max per group.</li>
+        <li>Then set behavioral rules per group.</li>
+      </ol>
+
+      <div class="warning">
+        Do not set aggressive last-minute or occupancy discounts at the Cloudbeds account level, because it may apply to Jacuzzi and premium rooms. Use group-level settings.
+      </div>
+    </section>
+
+    <section id="rules">
+      <h2>11. PriceLabs Rule Settings</h2>
+
+      <h3>A. Last-Minute Prices</h3>
+      <p>Use <strong>% - Gradual</strong>, not flat, unless you have a specific reason.</p>
+      <table>
+        <thead><tr><th>Group</th><th>Setting</th></tr></thead>
+        <tbody>
+          <tr><td>Dorm</td><td>15% discount within 14 days</td></tr>
+          <tr><td>Shared Bungalow Bed</td><td>10% discount within 7 days</td></tr>
+          <tr><td>Type C Old</td><td>20% discount within 14 days</td></tr>
+          <tr><td>Type C New</td><td>15% discount within 14 days</td></tr>
+          <tr><td>Type B</td><td>12% discount within 14 days</td></tr>
+          <tr><td>Type A</td><td>8% discount within 7 days</td></tr>
+          <tr><td>Jacuzzi</td><td>5% discount within 7 days</td></tr>
+        </tbody>
+      </table>
+
+      <h3>B. Occupancy-Based Adjustments</h3>
+      <p>Use only 0–15, 16–30, and 31–60 day columns to keep settings simple.</p>
+      <h4>Dorm</h4>
+      <table>
+        <thead><tr><th>Occupancy</th><th>0–15 days</th><th>16–30 days</th><th>31–60 days</th></tr></thead>
+        <tbody>
+          <tr><td>≤10%</td><td>-15%</td><td>-10%</td><td>-5%</td></tr>
+          <tr><td>≤20%</td><td>-15%</td><td>-10%</td><td>-5%</td></tr>
+          <tr><td>≤30%</td><td>-10%</td><td>-5%</td><td>-5%</td></tr>
+          <tr><td>≤40%</td><td>-5%</td><td>-5%</td><td>0%</td></tr>
+          <tr><td>≤50%</td><td>-5%</td><td>0%</td><td>0%</td></tr>
+          <tr><td>≤60%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+          <tr><td>≤70%</td><td>0%</td><td>+5%</td><td>+5%</td></tr>
+          <tr><td>≤80%</td><td>0%</td><td>+5%</td><td>+10%</td></tr>
+          <tr><td>≤100%</td><td>0%</td><td>+10%</td><td>+15%</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Recommended OBA strength by group</h4>
+      <table>
+        <thead><tr><th>Group</th><th>Discount strength</th><th>Premium strength</th></tr></thead>
+        <tbody>
+          <tr><td>Dorm</td><td>Strong</td><td>Medium</td></tr>
+          <tr><td>Type C Old</td><td>Strong private-room discount</td><td>Medium</td></tr>
+          <tr><td>Type C New</td><td>Medium</td><td>Medium</td></tr>
+          <tr><td>Type B</td><td>Controlled</td><td>Medium</td></tr>
+          <tr><td>Type A</td><td>Light</td><td>Strong upside</td></tr>
+          <tr><td>Jacuzzi</td><td>Almost none</td><td>Strong upside</td></tr>
+        </tbody>
+      </table>
+
+      <h3>C. Minimum Stay Settings</h3>
+      <table>
+        <thead><tr><th>Group</th><th>Weekday</th><th>Weekend</th></tr></thead>
+        <tbody>
+          <tr><td>Dorm</td><td>1</td><td>1</td></tr>
+          <tr><td>Shared Bungalow Bed</td><td>2</td><td>2</td></tr>
+          <tr><td>Type C Old</td><td>1</td><td>1</td></tr>
+          <tr><td>Type C New</td><td>1</td><td>2</td></tr>
+          <tr><td>Type B</td><td>2</td><td>2</td></tr>
+          <tr><td>Type A</td><td>2</td><td>2</td></tr>
+          <tr><td>Jacuzzi</td><td>2</td><td>2</td></tr>
+        </tbody>
+      </table>
+
+      <h3>D. Orphan Day Prices</h3>
+      <p>Enter discounts as negative numbers, for example <code>-20</code>, not <code>20</code>.</p>
+      <table>
+        <thead><tr><th>Group</th><th>1-night gap</th><th>2-night gap</th><th>3-night gap</th></tr></thead>
+        <tbody>
+          <tr><td>Dorm</td><td>-20%</td><td>-15%</td><td>-10%</td></tr>
+          <tr><td>Shared Bungalow Bed</td><td>-10%</td><td>-5%</td><td>0%</td></tr>
+          <tr><td>Type C Old</td><td>-20%</td><td>-15%</td><td>-10%</td></tr>
+          <tr><td>Type C New</td><td>-15%</td><td>-10%</td><td>-5%</td></tr>
+          <tr><td>Type B</td><td>-12%</td><td>-8%</td><td>-5%</td></tr>
+          <tr><td>Type A</td><td>-8%</td><td>-5%</td><td>0%</td></tr>
+          <tr><td>Jacuzzi</td><td>-5%</td><td>0%</td><td>0%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>E. Custom Seasonal Profile: May–August</h3>
+      <table>
+        <thead><tr><th>Group</th><th>May</th><th>June</th><th>July</th><th>August</th></tr></thead>
+        <tbody>
+          <tr><td>Dorm</td><td>0%</td><td>0%</td><td>+5%</td><td>0%</td></tr>
+          <tr><td>Shared Bungalow Bed</td><td>0%</td><td>-3%</td><td>+5%</td><td>0%</td></tr>
+          <tr><td>Type C Old</td><td>-5%</td><td>-8%</td><td>0%</td><td>-5%</td></tr>
+          <tr><td>Type C New</td><td>-3%</td><td>-5%</td><td>0%</td><td>-3%</td></tr>
+          <tr><td>Type B</td><td>-3%</td><td>-5%</td><td>0%</td><td>-3%</td></tr>
+          <tr><td>Type A</td><td>0%</td><td>-3%</td><td>+5%</td><td>0%</td></tr>
+          <tr><td>Jacuzzi</td><td>0%</td><td>0%</td><td>+5%</td><td>0%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>F. Far-Out Prices</h3>
+      <table>
+        <thead><tr><th>Group</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Dorm</td><td>Small 5% adjustment beyond 45 days; use premium or discount depending on current pace.</td></tr>
+          <tr><td>Shared Bungalow Bed</td><td>No far-out adjustment.</td></tr>
+          <tr><td>Type C Old</td><td>5% discount 45–120 days out if early bookings are weak.</td></tr>
+          <tr><td>Type C New</td><td>3% discount 45–120 days out if early bookings are weak.</td></tr>
+          <tr><td>Type B</td><td>3% discount 45–120 days out if early bookings are weak.</td></tr>
+          <tr><td>Type A</td><td>No far-out discount by default.</td></tr>
+          <tr><td>Jacuzzi</td><td>No far-out discount by default.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>G. Demand Factor Sensitivity</h3>
+      <table>
+        <thead><tr><th>Group</th><th>Recommended sensitivity</th></tr></thead>
+        <tbody>
+          <tr><td>Dorm</td><td>Moderate / 50–60%</td></tr>
+          <tr><td>Shared Bungalow Bed</td><td>Conservative / 35–45%</td></tr>
+          <tr><td>Type C Old</td><td>Moderate / 50–60%</td></tr>
+          <tr><td>Type C New</td><td>Moderate / 50–55%</td></tr>
+          <tr><td>Type B</td><td>Conservative to balanced / 45–50%</td></tr>
+          <tr><td>Type A</td><td>Conservative / 35–45%</td></tr>
+          <tr><td>Jacuzzi</td><td>Very conservative to conservative / 30–40%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="promotions">
+      <h2>12. Booking.com and Website Strategy</h2>
+
+      <h3>Booking.com</h3>
+      <ul>
+        <li>Keep Mobile Rate active during the initial 7–14 day test.</li>
+        <li>Keep Genius active for now, but monitor premium-room net revenue.</li>
+        <li>Watch for discount stacking, especially Mobile + Genius Level 3.</li>
+        <li>If premium rooms sell too cheaply, raise Type A/Jacuzzi base or reduce promotion exposure if Booking.com allows room-level control.</li>
+      </ul>
+
+      <h3>Direct website</h3>
+      <p>The website is connected to PriceLabs, so the base price may match Booking.com. Booking.com may still look cheaper because of Mobile/Genius. Therefore, the direct website should compete through value, not always a lower rate.</p>
+      <table>
+        <thead><tr><th>Stay type</th><th>Direct-booking perk</th></tr></thead>
+        <tbody>
+          <tr><td>1–2 nights</td><td>Late checkout if available.</td></tr>
+          <tr><td>3–4 nights</td><td>Wellness class/activity credit if operationally available.</td></tr>
+          <tr><td>5–6 nights</td><td>Priority upgrade if available.</td></tr>
+          <tr><td>7+ nights</td><td>Weekly stay package.</td></tr>
+          <tr><td>14+ nights</td><td>Manual direct quote.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Website message example</h3>
+      <pre>Book direct and receive flexible stay benefits: priority room upgrade when available, late checkout when possible, and exclusive long-stay wellness offers.</pre>
+    </section>
+
+    <section id="monitoring">
+      <h2>13. Weekly Monitoring System</h2>
+      <p>Every Monday, check the next 14, 30, 60, and 90 days.</p>
+      <table>
+        <thead><tr><th>KPI</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Occupancy next 14 days</td><td>Shows immediate gap-filling need.</td></tr>
+          <tr><td>Occupancy next 30 days</td><td>Main low-season health metric.</td></tr>
+          <tr><td>ADR by room type</td><td>Shows whether discounts are damaging room value.</td></tr>
+          <tr><td>Booking window</td><td>Shows whether early bookings are improving.</td></tr>
+          <tr><td>Length of stay</td><td>Shows whether 3–7 night strategy is working.</td></tr>
+          <tr><td>Channel mix</td><td>Booking.com versus direct website performance.</td></tr>
+          <tr><td>Cancellation rate</td><td>Watch quality of bookings from promotions.</td></tr>
+          <tr><td>Net rate after promotions</td><td>Especially important for Type A and Jacuzzi.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>7-day post-setup review</h3>
+      <p>After any major PriceLabs change, wait 7 days before making another major change unless there is a serious error.</p>
+      <p>Collect: new bookings by room type, booked ADR, booking channel, booking window, stay length, cancellations, and final Booking.com visible prices.</p>
+    </section>
+
+    <section id="adjustments">
+      <h2>14. Adjustment Decision Rules</h2>
+
+      <h3>If occupancy next 14 days is below 35%</h3>
+      <ul>
+        <li>Increase last-minute discounts only for Dorm and Type C.</li>
+        <li>Keep Type A and Jacuzzi protected.</li>
+        <li>Push direct website package and Booking.com visibility.</li>
+        <li>Do not lower all rooms equally.</li>
+      </ul>
+
+      <h3>If occupancy next 14 days is 35–60%</h3>
+      <ul>
+        <li>Keep prices steady.</li>
+        <li>Focus on 3–7 night stays.</li>
+        <li>Monitor pickup and room mix.</li>
+      </ul>
+
+      <h3>If occupancy next 14 days is above 65%</h3>
+      <ul>
+        <li>Raise Type A and Jacuzzi by 5–10%.</li>
+        <li>Reduce last-minute discounts.</li>
+        <li>Keep Dorm and Type C competitive.</li>
+      </ul>
+
+      <h3>If Type A or Jacuzzi sells too fast</h3>
+      <ul>
+        <li>Raise base price.</li>
+        <li>Reduce last-minute discounts.</li>
+        <li>Review if Genius/Mobile stacking is causing cheap premium sales.</li>
+      </ul>
+
+      <h3>If only dorms are booking</h3>
+      <ul>
+        <li>Improve Type C offer and photos.</li>
+        <li>Check private-room competitor pricing.</li>
+        <li>Make sure Type C and Type B are not priced too close to Type A.</li>
+      </ul>
+
+      <h3>If only last-minute bookings happen</h3>
+      <ul>
+        <li>Use small far-out value offer for Type C/Type B.</li>
+        <li>Improve cancellation flexibility if needed.</li>
+        <li>Push direct long-stay package.</li>
+      </ul>
+    </section>
+
+    <section id="ai-prompts">
+      <h2>15. AI Prompts for Future Managers</h2>
+      <p>Use these prompts with ChatGPT or another AI assistant when reviewing revenue data. Upload current exports before using them.</p>
+
+      <h3>Prompt 1: Explain the whole revenue strategy</h3>
+      <pre>You are my hotel revenue analyst. Read this knowledge base and explain the Samma Karuna pricing strategy in simple terms for a new Operations Manager. Focus on room categories, low-season versus high-season logic, Booking.com promotions, PriceLabs settings, and weekly monitoring.</pre>
+
+      <h3>Prompt 2: Review current PriceLabs setup</h3>
+      <pre>I have uploaded the current PriceLabs Manage Listings export and MultiCalendar export. Compare the current settings against the Samma Karuna revenue management KB. Tell me what is correct, what is risky, and what exact changes I should make.</pre>
+
+      <h3>Prompt 3: Check if prices are too low after Booking.com discounts</h3>
+      <pre>Using 15% Booking.com commission, 10% Mobile Rate, Genius 15%, and Genius 20%, calculate the possible net revenue for each room category from the current public prices. Tell me which room categories are at risk and whether I should raise minimum, base, or maximum prices.</pre>
+
+      <h3>Prompt 4: Weekly revenue review</h3>
+      <pre>Here are this week's new bookings, cancellations, ADR by room type, channel mix, booking window, and occupancy for the next 14/30/60/90 days. Compare performance against the Samma Karuna low-season plan. Tell me whether to keep prices, raise prices, lower only specific categories, or adjust promotions.</pre>
+
+      <h3>Prompt 5: Build a low-season plan from fresh data</h3>
+      <pre>I am preparing low-season pricing for May–August. I uploaded Booking.com demand data, pace report, reservations CSV, PriceLabs settings, competitor pricing, and cost estimates. Build a complete low-season strategy using the Samma Karuna room categories: Dorm, Shared Bungalow Bed, Type C Old, Type C New, Type B, Type A, and Jacuzzi.</pre>
+
+      <h3>Prompt 6: Build a high-season plan from fresh data</h3>
+      <pre>I am preparing high-season pricing. Use the Samma Karuna revenue management KB as the base. Review current competitor prices, forward pace, and last year's ADR/occupancy. Recommend updated Min/Base/Max, last-minute rules, occupancy adjustments, minimum stay rules, and Booking.com promotion strategy.</pre>
+
+      <h3>Prompt 7: Check promotion stacking risk</h3>
+      <pre>Booking.com Mobile Rate, Genius Level 2/3, and possible other promotions are active. Based on the current public prices, calculate the net revenue after discounts and 15% commission. Tell me whether any category is being sold too cheaply and what to adjust first.</pre>
+
+      <h3>Prompt 8: Diagnose weak bookings</h3>
+      <pre>Bookings are weak for the next 30 days. Use the Samma Karuna KB and the uploaded booking pace data to diagnose whether the problem is pricing, visibility, room mix, Booking.com promotions, website conversion, booking window, or competitor position. Give me a step-by-step fix without lowering every room category.</pre>
+    </section>
+
+    <section id="handover">
+      <h2>16. Handover Checklist for New Operations Manager</h2>
+      <table>
+        <thead><tr><th>Task</th><th>Frequency</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Confirm all rooms are correctly mapped to PriceLabs groups.</td><td>Monthly or after room changes</td><td>□</td></tr>
+          <tr><td>Check PriceLabs Min/Base/Max by category.</td><td>Before each season</td><td>□</td></tr>
+          <tr><td>Export and review MultiCalendar final prices.</td><td>After major changes</td><td>□</td></tr>
+          <tr><td>Check Booking.com guest-facing prices after sync.</td><td>After major changes</td><td>□</td></tr>
+          <tr><td>Check website guest-facing prices after sync.</td><td>After major changes</td><td>□</td></tr>
+          <tr><td>Review Mobile and Genius impact.</td><td>Weekly in low season</td><td>□</td></tr>
+          <tr><td>Review next 14/30/60/90 day occupancy.</td><td>Every Monday</td><td>□</td></tr>
+          <tr><td>Review bookings by room category.</td><td>Every Monday</td><td>□</td></tr>
+          <tr><td>Review ADR and net revenue after commission.</td><td>Every Monday</td><td>□</td></tr>
+          <tr><td>Review competitor pricing.</td><td>Weekly in high season, biweekly in low season</td><td>□</td></tr>
+          <tr><td>Do not make large changes without waiting 7 days after setup.</td><td>Always</td><td>□</td></tr>
+        </tbody>
+      </table>
+
+      <div class="success">
+        <strong>Final rule:</strong> Discount lower categories to fill occupancy. Protect premium categories to protect revenue. Use Booking.com for visibility, direct website for value, and PriceLabs for disciplined control.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
